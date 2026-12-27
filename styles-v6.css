@@ -1,0 +1,36 @@
+﻿/* El orden del documento coloca cada tarjeta sobre la anterior. */
+body { overflow-x: clip; }
+.story-card {
+  position: sticky;
+  top: min(1.5svh, 100svh - var(--card-height, 0px));
+  width: calc(100% - clamp(1.2rem, 5vw, 4rem));
+  min-height: calc(100svh - clamp(1.4rem, 3.6vh, 2.4rem));
+  margin: 1rem auto 0;
+  overflow: clip;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: clamp(1rem, 2vw, 1.8rem);
+  box-shadow: 0 28px 80px rgba(0,0,0,.36);
+  scroll-margin-top: 1rem;
+  transform: translate3d(0, var(--stack-y, 0px), 0) scale(var(--stack-scale, 1));
+  transform-origin: center top;
+  will-change: transform;
+}
+.story-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 7% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bright), transparent);
+  opacity: .8;
+}
+@media (max-width: 600px) {
+  .story-card {
+    width: calc(100% - 1rem);
+    margin-top: .55rem;
+    border-radius: 1rem;
+    scroll-margin-top: .55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-card { position: relative; top: auto; transform: none; will-change: auto; }
+}

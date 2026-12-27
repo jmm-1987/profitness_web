@@ -8,14 +8,17 @@
   background: #000;
   perspective: 900px;
   touch-action: none;
-  animation: intro-out .4s 3.55s ease-in both;
+  animation: intro-out .85s 3.45s ease-in-out both;
 }
 html:has(.brand-intro) { overflow: hidden; }
+.brand-intro ~ .site-header .brand { visibility: hidden; }
 .intro-logo {
   position: relative;
   width: min(91vw, 165svh, 960px);
   aspect-ratio: 721 / 328;
   pointer-events: none;
+  transform-origin: top left;
+  animation: logo-to-header .85s 3.45s cubic-bezier(.65,0,.2,1) both;
 }
 .intro-name { display: block; width: 100%; }
 .intro-symbol {
@@ -56,9 +59,14 @@ html:has(.brand-intro) { overflow: hidden; }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes intro-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from { background-color: #000; }
+  90%, 100% { background-color: transparent; }
+}
+@keyframes logo-to-header {
+  from { transform: none; }
+  to { transform: translate(var(--logo-x, 0px), var(--logo-y, 0px)) scale(var(--logo-scale, 1)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-intro { display: none; }
+  .brand-intro ~ .site-header .brand { visibility: visible; }
 }

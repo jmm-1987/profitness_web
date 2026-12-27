@@ -34,8 +34,30 @@
       </svg>
     </div>`;
 
+  const logo = intro.querySelector(".intro-logo");
+  const alignLogo = () => {
+    const image = document.querySelector(".site-header .brand img");
+    if (!image || !logo.offsetWidth) return;
+    const target = image.getBoundingClientRect();
+    // Las cabeceras con altura limitada ajustan la imagen a la izquierda.
+    const width = Math.min(target.width, target.height * 721 / 328);
+    if (!width || target.bottom <= 0) return;
+    const top = target.top + (target.height - width * 328 / 721) / 2;
+    logo.style.setProperty("--logo-x", (target.left - logo.offsetLeft) + "px");
+    logo.style.setProperty("--logo-y", (top - logo.offsetTop) + "px");
+    logo.style.setProperty("--logo-scale", width / logo.offsetWidth);
+  };
+  const sizes = new ResizeObserver(alignLogo);
+  const observeHeader = () => {
+    const image = document.querySelector(".site-header .brand img");
+    if (image) sizes.observe(image);
+    sizes.observe(intro);
+    alignLogo();
+  };
   const dismiss = () => {
     clearTimeout(timeout);
+    sizes.disconnect();
+    document.removeEventListener("DOMContentLoaded", observeHeader);
     document.removeEventListener("keydown", skip);
     intro.remove();
   };
@@ -44,8 +66,10 @@
   };
   const timeout = setTimeout(dismiss, 5000);
   document.addEventListener("keydown", skip);
+  document.addEventListener("DOMContentLoaded", observeHeader, { once: true });
   intro.addEventListener("click", dismiss);
   intro.addEventListener("animationend", event => {
+    if (event.animationName === "stamp-hit") alignLogo();
     if (event.target === intro) dismiss();
   });
   document.body.prepend(intro);
