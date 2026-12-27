@@ -34,3 +34,105 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .story-card { position: relative; top: auto; transform: none; will-change: auto; }
 }
+
+.services-heading { margin-bottom: 1.5rem; }
+.service-progress {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem .25rem;
+  margin-bottom: 1.2rem;
+  background: var(--paper);
+  color: var(--navy);
+  font: italic 800 1.25rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.service-progress strong { min-width: 5ch; text-align: right; }
+.progress-track {
+  flex: 1;
+  height: .95rem;
+  transform: skewX(-23deg);
+  background: #d3dee5;
+  mask-image: repeating-linear-gradient(90deg, black 0 calc(5% - 3px), transparent calc(5% - 3px) 5%);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy), var(--deep) 55%, var(--bright));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+@media (min-width: 961px) {
+  .services-art { top: 5rem; }
+}
+@media (max-width: 960px) {
+  .story-card {
+    --air: clamp(1.6rem, 4svh, 2.6rem);
+    --pad: clamp(1rem, 5vw, 2rem);
+    gap: 1.25rem;
+    top: max(.75rem, env(safe-area-inset-top));
+    scroll-margin-top: 1rem;
+  }
+  .story-card.is-tall { position: relative; top: auto; transform: none; }
+  .story-card h2 { font-size: clamp(1.9rem, 9vw, 2.75rem); margin-bottom: 1rem; }
+  .story-card .eyebrow { margin-bottom: .85rem; }
+  .story-card .lead, .intro-scene p:not(.eyebrow) { font-size: 1rem; line-height: 1.5; margin-bottom: .8rem; }
+  .intro-scene .text-link { margin-top: 0; }
+  .intro-photo img { height: clamp(9rem, 25svh, 18rem); object-fit: cover; }
+  .image-caption { inset: auto .65rem .65rem; padding: .55rem .85rem; }
+  .services-heading, .services-layout { gap: 1rem; }
+  .services-heading { margin-bottom: .4rem; }
+  .services-heading h2 { margin: 0; }
+  .services-art img { max-height: 32svh; object-fit: cover; }
+  .service-card { padding: 1.4rem 0; gap: .55rem; }
+  .service-card h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+  .team-profile { padding: 1.25rem 1rem; }
+  .team-face { width: clamp(5rem, 15svh, 8rem); height: auto; }
+  .signature { width: min(85%, 13rem); margin: .7rem auto .3rem; }
+  .team-profile p { margin-top: .4rem; line-height: 1.4; }
+  .reviews-heading { gap: .75rem; margin-bottom: .5rem; }
+  .reviews-heading h2 { margin-bottom: 0; }
+  .rating > strong { font-size: 2.7rem; }
+  .review-controls { margin-bottom: .7rem; }
+  .review-controls button { width: 2.75rem; height: 2.75rem; }
+  .review-card { padding: 1.25rem; gap: 1rem; }
+  .review-card > p { font-size: 1rem; line-height: 1.5; }
+  .quote-mark { font-size: 3rem; }
+  .review-card footer { gap: .6rem; font-size: .85rem; }
+  .review-avatar { width: 2.3rem; height: 2.3rem; }
+  .contact-scene { padding-bottom: 4.5rem; background: linear-gradient(174deg,var(--navy) 38%,var(--ink) 38.1%); }
+  .contact-details > a { padding: .75rem 0; gap: .8rem; }
+  .contact-icon { flex-basis: 2.4rem; height: 2.4rem; }
+  .contact-social, .site-footer { gap: .65rem; padding-top: 1rem; }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .story-card { top: auto; }
+}
+@media (max-width: 960px) and (max-height: 780px) {
+  .contact-scene { gap: .75rem; padding-block: 1.25rem 1rem; }
+  .site-footer { padding-right: 3.5rem; }
+  .contact-details > a { padding-block: .5rem; }
+  .contact-social, .site-footer { gap: .4rem .8rem; padding-top: .6rem; }
+  .contact-top .button { min-height: 2.8rem; padding-block: .6rem; }
+  .story-card .eyebrow, .story-card h2 { margin-bottom: .65rem; }
+}
+@media (max-width: 960px) and (max-height: 620px) {
+  .story-card { --air: 1rem; gap: .8rem; }
+  .intro-photo img { height: 7rem; }
+  .team-profile { padding-block: .8rem; }
+  .review-card { padding: .9rem; gap: .6rem; }
+  .review-card > p { line-height: 1.4; }
+  .review-card .quote-mark { display: none; }
+}
+
+@media (max-width: 480px) and (max-height: 620px) {
+  .story-card { --pad: .85rem; gap: .6rem; }
+  .story-card h2 { font-size: 1.75rem; }
+  .intro-scene p:not(.eyebrow), .story-card .lead { line-height: 1.4; margin-bottom: .5rem; }
+  .team-profile { padding-block: .65rem; }
+  .contact-scene { padding-block: .8rem; }
+  .contact-details > a { padding-block: .32rem; font-size: .9rem; }
+  .contact-social, .site-footer { gap: .3rem .6rem; padding-top: .45rem; }
+}
