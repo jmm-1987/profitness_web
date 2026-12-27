@@ -8,26 +8,47 @@
   background: #000;
   perspective: 900px;
   touch-action: none;
-  animation: intro-out .42s 2.85s ease-in both;
+  animation: intro-out .4s 3.55s ease-in both;
 }
 html:has(.brand-intro) { overflow: hidden; }
-.brand-intro > svg { grid-area: 1 / 1; pointer-events: none; }
+.intro-logo {
+  position: relative;
+  width: min(91vw, 165svh, 960px);
+  aspect-ratio: 721 / 328;
+  pointer-events: none;
+}
+.intro-name { display: block; width: 100%; }
 .intro-symbol {
-  width: min(34vw, 22svh, 180px);
+  position: absolute;
+  left: calc(100% * 10 / 721);
+  top: calc(100% * 20 / 328);
+  width: calc(100% * 168 / 721);
+  --center: translate(158.63%, 19.23%);
   animation: pf-spin 1.24s cubic-bezier(.42,0,.24,1) both;
 }
-.intro-name { width: min(84vw, 960px); }
+.intro-tagline { animation: tagline-in .16s 2.32s both; }
+.intro-stamp {
+  transform-origin: 390px 275px;
+  animation: stamp-hit .14s 2.62s cubic-bezier(.55,0,1,.6) both;
+}
 .intro-letter {
   transform-box: fill-box;
   transform-origin: center;
-  animation: letter-hit 85ms linear calc(1.05s + var(--i) * .115s) both;
+  animation: letter-hit 85ms linear calc(1.2s + var(--i) * .115s) both;
 }
 @keyframes pf-spin {
-  0% { opacity: 0; transform: scale(.65); }
-  18% { opacity: 1; transform: scale(1.08); }
-  31% { transform: scale(1); }
-  84% { opacity: 1; transform: rotateY(360deg) scale(1.15); }
-  100% { opacity: 0; transform: rotateY(360deg) scale(.25); }
+  0% { opacity: 0; transform: var(--center) rotateY(0deg) scale(.65); }
+  22%, 32% { opacity: 1; transform: var(--center) rotateY(0deg) scale(1.25); }
+  100% { opacity: 1; transform: translate(0,0) rotateY(360deg) scale(1); }
+}
+@keyframes tagline-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes stamp-hit {
+  0% { opacity: 0; transform: scale(1.95) rotate(-6deg); }
+  70% { opacity: .35; transform: scale(1.35) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 @keyframes letter-hit {
   0% { opacity: 0; transform: scale(2.6); }
