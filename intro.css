@@ -1,0 +1,45 @@
+﻿.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  perspective: 900px;
+  touch-action: none;
+  animation: intro-out .42s 2.85s ease-in both;
+}
+html:has(.brand-intro) { overflow: hidden; }
+.brand-intro > svg { grid-area: 1 / 1; pointer-events: none; }
+.intro-symbol {
+  width: min(34vw, 22svh, 180px);
+  animation: pf-spin 1.24s cubic-bezier(.42,0,.24,1) both;
+}
+.intro-name { width: min(84vw, 960px); }
+.intro-letter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: letter-hit .33s calc(1.05s + var(--i) * .115s) both;
+}
+@keyframes pf-spin {
+  0% { opacity: 0; transform: scale(.65); }
+  18% { opacity: 1; transform: scale(1.08); }
+  31% { transform: scale(1); }
+  84% { opacity: 1; transform: rotateY(360deg) scale(1.15); }
+  100% { opacity: 0; transform: rotateY(360deg) scale(.25); }
+}
+@keyframes letter-hit {
+  0% { opacity: 0; transform: translateY(-45%) scale(2.5); }
+  30% { opacity: 1; transform: translateY(6%) scale(1.12,.82); }
+  50% { transform: translateY(-4%) scale(.97,1.1); }
+  74% { transform: translateY(1%) scale(1.02,.97); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes intro-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro { display: none; }
+}
