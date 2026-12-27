@@ -1,0 +1,52 @@
+﻿:root {
+  --font-display: "Segoe UI", Arial, sans-serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+}
+.hero {
+  background:
+    var(--stripe),
+    linear-gradient(90deg, #070a0cf5, #070a0c55),
+    url("assets/6041834356642353097.jpg") center 47% / cover;
+}
+.hero h1 {
+  font-size: min(6.5vw, 6.6rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: .94;
+}
+.hero h1 span { color: #b9eaff; }
+.hero-description { max-width: 27rem; color: #e2e8eb; }
+.hero-ring, .hero-visual::after { display: none; }
+.hero-visual { width: min(94%, 470px); aspect-ratio: .77; }
+.hero-visual::before {
+  position: absolute;
+  inset: 5% 1% 4% 5%;
+  border: clamp(4px, .55vw, 8px) solid var(--cyan-bright);
+  transform: skewY(-6deg);
+  content: "";
+}
+.hero-visual > img { inset: 0 auto auto -2%; width: 104%; max-width: none; height: 100%; }
+.hero-note { border-left: 5px solid var(--cyan-bright); background: #090c0eeb; }
+.services-scene { background: var(--blue-deep); }
+.services-art, .method-image { border: 5px solid #b9eaff; }
+.method-scene { background: linear-gradient(120deg, #090b0d 54%, #101e2b 54.2%); }
+.review-card { border-bottom: 5px solid var(--cyan); }
+.contact-top h2 span { color: #b9eaff; }
+.whatsapp-float { background: var(--cyan); }
+.whatsapp-float:is(:hover, :focus-visible, .is-expanded) { background: var(--blue-deep); }
+
+@media (min-width: 851px) {
+  .services-layout { grid-template-columns: .85fr 1.15fr; }
+  .services-art { height: min(48vw, 600px); max-height: none; }
+  .services-art img { max-height: 100%; }
+  .intro-photo { height: min(54vw, 680px); }
+}
+@media (max-width: 850px) {
+  .hero h1 { font-size: 7vw; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: min(14vw, 5.2rem); }
+  .hero-visual { width: min(86%, 310px); aspect-ratio: .85; }
+  .hero-note { right: -2%; bottom: 5%; }
+  .hero-bottom { letter-spacing: .03em; }
+}
