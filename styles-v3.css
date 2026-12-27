@@ -26,3 +26,10 @@
   .hero { --stripe: linear-gradient(164deg, transparent 66%, #056d9dd9 66.2%); }
   .intro-scene { background: linear-gradient(165deg, var(--paper) 76%, var(--blue-deep) 76.2%); }
 }
+
+@media (min-width: 851px) {
+  .hero-copy { justify-self: end; width: min(55vw, 46rem); }
+}
+@media (max-width: 850px) {
+  .hero { background-image: var(--stripe), linear-gradient(90deg, #070a0cf5, #070a0c88), url("assets/6041834356642353097.jpg"); }
+}

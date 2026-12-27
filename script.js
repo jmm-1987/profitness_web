@@ -22,9 +22,6 @@ revealItems.forEach((item) => {
   } else if (item.matches(".service-card")) {
     const index = [...item.parentElement.children].indexOf(item);
     item.classList.add(["reveal-left", "reveal-down", "reveal-right", "reveal-rise-scale", "reveal-scale"][index] || "reveal-up");
-  } else if (item.matches(".review-card")) {
-    const index = [...item.parentElement.children].indexOf(item);
-    item.classList.add(["reveal-left-tilt", "reveal-down", "reveal-right-tilt"][index] || "reveal-up");
   } else {
     item.classList.add("reveal-up");
   }
@@ -61,6 +58,14 @@ const updateActiveSection = () => {
 
   if (currentStep) currentStep.textContent = String(Math.max(activeIndex, 0) + 1).padStart(2, "0");
 };
+
+const cardSizes = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    target.style.setProperty("--card-height", target.offsetHeight + "px");
+  }
+  scheduleActiveSectionUpdate();
+});
+storyCards.forEach((card) => cardSizes.observe(card));
 
 const updateStoryStack = () => {
   const viewportHeight = window.innerHeight;
@@ -180,3 +185,30 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+
+const reviews = document.querySelector("#reviews");
+const [previousReview, nextReview] = document.querySelectorAll(".review-controls button");
+const reviewStatus = document.querySelector(".review-controls span");
+const reviewCount = reviews.children.length;
+const reviewStride = () => reviews.children[1].offsetLeft - reviews.children[0].offsetLeft;
+const reviewIndex = () => Math.round(reviews.scrollLeft / reviewStride());
+
+function moveReview(direction) {
+  const target = (reviewIndex() + direction + reviewCount) % reviewCount;
+  reviews.scrollTo({
+    left: target * reviewStride(),
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+  });
+}
+
+previousReview.addEventListener("click", () => moveReview(-1));
+nextReview.addEventListener("click", () => moveReview(1));
+reviews.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  moveReview(event.key === "ArrowLeft" ? -1 : 1);
+});
+reviews.addEventListener("scroll", () => {
+  const label = (reviewIndex() + 1) + " de " + reviewCount;
+  if (reviewStatus.textContent !== label) reviewStatus.textContent = label;
+});

@@ -372,3 +372,9 @@ h2 span, h1 span { color: var(--cyan-bright); }
   .service-card.is-visible > *,
   .review-card.is-visible > * { animation: none !important; }
 }
+
+/* Las tarjetas largas se fijan cuando su borde inferior entra en pantalla. */
+.story-card { top: min(1.5svh, 100svh - var(--card-height, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+  .story-card { top: auto; }
+}

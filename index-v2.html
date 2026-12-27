@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="styles-sport.css">
     <link rel="stylesheet" href="styles-v2.css">
+    <link rel="stylesheet" href="sections.css">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -30,11 +31,6 @@
           <p class="hero-description">Entrena con un equipo que te conoce, te acompaña y adapta cada sesión a ti.</p>
           <a class="button button-cyan" href="#conocenos">Descubre lo que llevas dentro <span aria-hidden="true">↓</span></a>
           <div class="hero-proof"><span class="proof-stars" aria-label="5 de 5 estrellas">★★★★★</span><span>5 de 5 en Google · 28 evaluaciones</span></div>
-        </div>
-        <div class="hero-visual" aria-label="Entrenamiento personal en ProFitness Mérida">
-          <div class="hero-ring" aria-hidden="true"></div>
-          <img src="assets/german.png" alt="Germán González, propietario de ProFitness Mérida" fetchpriority="high">
-          <div class="hero-note"><span class="note-mark" aria-hidden="true">G</span><span><strong>Germán González</strong><br>Licenciado en Ciencias de la Actividad Física y del Deporte</span></div>
         </div>
         <div class="hero-bottom"><span>Entrenamiento con propósito</span><span class="scroll-hint">Desliza para descubrir <span aria-hidden="true">↓</span></span></div>
       </section>
@@ -113,31 +109,53 @@
             <li><span>03</span> Progresión lógica, sin sesiones repetitivas</li>
           </ul>
           <p>Somos profesionales titulados en Ciencias de la Actividad Física y el Deporte, especializados en salud y rendimiento.</p>
-          <a class="text-link text-link-light" href="#opiniones">Así trabajamos <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href="#equipo">Conoce al equipo <span aria-hidden="true">↓</span></a>
         </div>
         <div class="method-mark" aria-hidden="true">MOVE<br>BETTER<span>.</span></div>
+      </section>
+
+      <section class="scene scene-light team-scene story-card" id="equipo" aria-labelledby="team-title">
+        <div class="scene-copy" data-reveal>
+          <p class="eyebrow"><span class="scene-number">04</span> Nuestro equipo</p>
+          <h2 id="team-title">Conoce a tus <span>entrenadores.</span></h2>
+          <p class="lead">Germán González lidera el equipo de ProFitness Mérida. Nuestros entrenadores te ayudan a definir tus objetivos, cuidan tu técnica y adaptan las sesiones a tus avances.</p>
+          <a class="text-link" href="#opiniones">Qué dicen nuestros clientes <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="team-profile" data-reveal>
+          <img src="assets/german.png" width="200" height="200" loading="lazy" alt="Germán González">
+          <figcaption>
+            <h3>Germán González</h3>
+            <strong>Propietario y responsable del equipo</strong>
+            <p>Licenciado en Ciencias de la Actividad Física y del Deporte</p>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="scene scene-light reviews-scene story-card" id="opiniones" aria-labelledby="reviews-title">
         <div class="reviews-heading" data-reveal>
           <div>
-            <p class="eyebrow"><span class="scene-number">04</span> Tu opinión nos importa</p>
+            <p class="eyebrow"><span class="scene-number">05</span> Tu opinión nos importa</p>
             <h2 id="reviews-title">Personas reales.<br><span>Progresos propios.</span></h2>
           </div>
           <div class="rating"><strong>5.0</strong><span class="proof-stars">★★★★★</span><small>28 evaluaciones en Google</small></div>
         </div>
-        <div class="review-grid">
-          <blockquote class="review-card review-featured" data-reveal>
+        <div class="review-controls">
+          <button type="button" aria-controls="reviews" aria-label="Opinión anterior">←</button>
+          <span aria-live="polite" aria-atomic="true">1 de 3</span>
+          <button type="button" aria-controls="reviews" aria-label="Opinión siguiente">→</button>
+        </div>
+        <div class="review-grid" id="reviews" tabindex="0" role="region" aria-label="Opiniones de clientes" aria-roledescription="carrusel">
+          <blockquote class="review-card review-featured">
             <span class="quote-mark" aria-hidden="true">“</span>
             <p>Germán y su equipo son sin duda los mejores profesionales que te puedes encontrar para cambiar tu rutina y tu vida. Cercanos, atentos y amables. Se adaptan a ti, te exigen y te proponen lo que necesitas. Te lo ponen muy fácil.</p>
             <footer><span class="review-avatar">SP</span><span><strong>Sergio Parra</strong><small>12 Agosto 2022</small></span><span class="review-stars">★★★★★</span></footer>
           </blockquote>
-          <blockquote class="review-card" data-reveal>
+          <blockquote class="review-card">
             <span class="quote-mark" aria-hidden="true">“</span>
             <p>Una maravilla. Todos los preparadores son estupendos. Lo he notado un montón, estoy encantada.</p>
             <footer><span class="review-avatar avatar-cyan">IM</span><span><strong>Irene MoRe</strong><small>16 Marzo 2023</small></span><span class="review-stars">★★★★★</span></footer>
           </blockquote>
-          <blockquote class="review-card" data-reveal>
+          <blockquote class="review-card">
             <span class="quote-mark" aria-hidden="true">“</span>
             <p>Magníficos profesionales, que te ayudan y animan para llevar una vida más sana.</p>
             <footer><span class="review-avatar avatar-dark">MC</span><span><strong>Manuel Cambero</strong><small>17 Febrero 2021</small></span><span class="review-stars">★★★★★</span></footer>
@@ -147,7 +165,7 @@
 
       <section class="scene contact-scene story-card" id="contacto" aria-labelledby="contact-title">
         <div class="contact-top" data-reveal>
-          <p class="eyebrow"><span class="scene-number">05</span> Mérida · Badajoz</p>
+          <p class="eyebrow"><span class="scene-number">06</span> Mérida · Badajoz</p>
           <h2 id="contact-title">El primer paso<br>lo das <span>tú.</span></h2>
           <p class="lead">No esperes más. Ven a conocer nuestros servicios y descubre qué entrenamiento encaja contigo.</p>
           <a class="button button-cyan" href="tel:+34687677802">Reserva tu cita <span aria-hidden="true">↗</span></a>
@@ -178,10 +196,11 @@
     </dialog>
 
     <nav class="moment-nav" aria-label="Momentos del recorrido">
-      <span class="nav-progress"><span id="current-step">00</span><span class="progress-divider">/</span><span>05</span></span>
+      <span class="nav-progress"><span id="current-step">00</span><span class="progress-divider">/</span><span>06</span></span>
       <a class="moment-link is-active" href="#conocenos" data-section="conocenos">Conócenos</a>
       <a class="moment-link" href="#servicios" data-section="servicios">Servicios</a>
       <a class="moment-link" href="#metodo" data-section="metodo">Método</a>
+      <a class="moment-link" href="#equipo" data-section="equipo">Equipo</a>
       <a class="moment-link" href="#opiniones" data-section="opiniones">Opiniones</a>
       <a class="moment-link" href="#contacto" data-section="contacto">Contacto</a>
       <a class="moment-up" href="#inicio" aria-label="Volver arriba">↑</a>
